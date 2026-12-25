@@ -5,9 +5,7 @@ authors: ser3ndipityz
 featured: true
 tags:
   - Lua
-  - LuaJIT
-  - 源码剖析
-  - nshm
+  - 逆水寒手游
 excerpt: 记录一次在 LuaJIT 编译阶段跳过 print 参数字节码生成的源码改造：4 种方案对比、完整 C 实现与语法副作用，以及最终出于线上稳定性考量放弃部署的复盘。
 ---
 

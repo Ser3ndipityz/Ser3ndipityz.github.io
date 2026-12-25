@@ -3,10 +3,9 @@ title: 游戏开发踩坑与调试备忘：主从调度、道具 ExtraData 与 U
 date: 2024-10-30
 authors: ser3ndipityz
 tags:
-  - 游戏开发
+  - 游戏服务端
   - 踩坑记录
-  - 调试
-  - nshm
+  - 逆水寒手游
 excerpt: 记录几条日常游戏开发中踩过的真实坑与调试技巧：playcenter 主从模式重复收消息、退还道具丢失 ExtraData、Unity UI 深度遮挡以及查看 pdef/Lua 类成员的方法。
 ---
 

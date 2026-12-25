@@ -5,7 +5,6 @@ authors: ser3ndipityz
 featured: true
 tags:
   - C++
-  - STL
   - 性能优化
 excerpt: 从一道 groupAnagrams 题中“用 map 套 map 统计频次”的反模式出发，拆解红黑树与哈希表的本质差异、渐近复杂度与常数因子的工程权衡、SSO 阈值以及 boost::hash_combine 的实现原理。
 ---
