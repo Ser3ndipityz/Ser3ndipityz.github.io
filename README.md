@@ -1,49 +1,60 @@
-# Starlight Starter Kit: Basics
+# Ser3ndipityz's Blog
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+> Nothing for nothing!
 
-```
-npm create astro@latest -- --template starlight
-```
+个人技术博客源码仓库，在线访问：**<https://ser3ndipityz.github.io/>**
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+基于 [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/) + [`starlight-blog`](https://starlight-blog-docs.vercel.app/) + [`starlight-image-zoom`](https://starlight-image-zoom.vercel.app/) 构建，通过 GitHub Actions 自动部署至 GitHub Pages。
 
-## 🚀 Project Structure
+## 目录结构
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
+```text
 .
-├── public/
+├── .github/workflows/deploy.yml   # GitHub Pages 自动构建部署
 ├── src/
-│   ├── assets/
+│   ├── assets/                    # 本地图片资源（构建自动优化，支持点击放大）
 │   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+│   │   ├── docs/
+│   │   │   ├── index.mdx          # 站点首页
+│   │   │   ├── about.md           # 关于页
+│   │   │   ├── blog/              # 博客文章（YYYY-MM-DD-slug.md）
+│   │   │   └── resources/         # 精选资料区
+│   │   └── i18n/
+│   │       └── zh-CN.json         # starlight-blog 简体中文翻译
+│   └── content.config.ts          # 内容与 i18n Schema 配置
+├── astro.config.mjs               # 站点与插件配置
+└── package.json
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+## 写作约定
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+在 `src/content/docs/blog/` 下新建 `YYYY-MM-DD-slug.md`，frontmatter 示例：
 
-Static assets, like favicons, can be placed in the `public/` directory.
+```yaml
+---
+title: 文章标题
+date: 2026-12-25
+authors: ser3ndipityz
+featured: false # 设为 true 会出现在左侧「推荐文章」
+tags:
+  - C++
+  - 性能优化
+excerpt: 一两句话概括文章核心内容，展示在博客列表页。
+---
+```
 
-## 🧞 Commands
+- **标签建议**：优先复用现有高复用标签（`C++`、`Lua`、`游戏服务端`、`性能优化`、`踩坑记录`、`逆水寒手游`），避免一次性过细标签。
+- **图片引用**：放到 `src/assets/`，在正文里用相对路径引用（例如 `![说明](../../../assets/example.png)`）。
 
-All commands are run from the root of the project, from a terminal:
+## 本地开发与部署
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+> 环境要求：Node.js `>=22.23.4`
 
-## 👀 Want to learn more?
+| 命令 | 说明 |
+| :--- | :--- |
+| `npm install` | 安装依赖 |
+| `npm run dev` | 启动本地预览（默认 `http://localhost:4321`） |
+| `npm run build` | 构建静态产物至 `dist/`（含 Pagefind 全文搜索索引与 RSS） |
+| `npm run preview` | 本地预览构建后的生产产物 |
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+推送至 `main` 分支后，GitHub Actions 会自动执行构建并发布到 `https://ser3ndipityz.github.io/`。
